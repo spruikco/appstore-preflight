@@ -8,6 +8,23 @@ Part of the FAT Agent family (Fix, Audit, Test): where
 [FAT Agent](https://github.com/spruikco/fat-agent-skill) audits your deployed website, this audits your
 app build and its live store listing.
 
+## December 2026: rebuilt from every rejection we have had
+
+The engine was rebuilt from the full App Review and Play Policy history of our apps
+(20 Apple rejections and 4 Play enforcements, Jul to Dec 2026) and now also ships inside
+[FAT Agent](https://github.com/spruikco/fat-agent-skill) as `/fat-appstore`. New:
+user content without report and block (1.2), trademarks (5.2.1), "free" in the subtitle
+(2.3.7), Android in iOS copy (2.3.10), support pages with no contact (1.5), ATT hidden
+behind an ad banner, ads vs age rating, remote code (2.5.2), demo accounts that ask for a
+code, hardware apps with no demo video, gambling and contests, and more. Every finding
+says which rejection created it (`rejections.md`). Lessons are data: add a rule to
+`appstore_rules.json`, or keep private rules in `~/.fat-agent/appstore-lessons.json`.
+
+```bash
+python preflight.py path/to/app              # text report, exit 1 on blockers
+python preflight.py path/to/app --json out.json
+```
+
 ## Why this exists
 
 Apple's review queue runs days, not hours. Every rejection costs a full cycle. Almost
